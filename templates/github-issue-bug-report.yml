@@ -1,0 +1,42 @@
+name: Visual Bug Report (Redacted Screenshot)
+description: Report a UI or workflow bug with annotated 1-2-3 steps and redacted sensitive data.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Need to add arrows, numbered 1-2-3 steps, or permanently black out API tokens/emails before pasting a screenshot?
+        Use the zero-install local browser annotator (nothing uploaded): https://snapapp.im/pr-bug-screenshots
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (1-2-3)
+      placeholder: |
+        1. Open Settings -> Billing
+        2. Click Export CSV
+        3. Observe layout overflow / 500 error
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Annotated screenshot or unlisted share link
+      description: Paste a clean PNG (EXIF-stripped, secrets covered with solid black) or a hosted /s/<slug> link.
+      placeholder: "![Annotated bug screenshot](...)"
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "macOS 15.2 / Chrome 131 / App v2.4.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: redaction_check
+    attributes:
+      label: Privacy & redaction check
+      options:
+        - label: Customer emails, API keys, bearer tokens, and card numbers are covered with irreversible solid blackout (not plain blur).
+          required: true
