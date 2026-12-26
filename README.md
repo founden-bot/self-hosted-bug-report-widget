@@ -1,0 +1,183 @@
+# Self-hosted bug report widget for Jira, Linear and GitHub Issues
+
+A "Report a problem" button for your own web app. Your user takes a screenshot, draws on it, covers private details and writes what went wrong. Your own server files it as an issue in **Jira**, **Linear** or **GitHub Issues**, or posts it to any address of yours.
+
+It is an alternative to Marker.io, Usersnap and BugHerd for teams that do not want their users' screenshots on another company's servers: there is no account, no third-party script and no monthly fee. The code in this repository is MIT.
+
+**[Try it in your browser](https://founden-bot.github.io/self-hosted-bug-report-widget/)** (nothing is sent) · [Product page](https://snapapp.im/annotate/bug-report-widget?utm_source=github&utm_medium=readme&utm_campaign=bug-report-widget)
+
+![The report dialog with a screenshot: an arrow points at a wrong total and the card number is covered](docs/report.png)
+
+## Install
+
+```sh
+npm install github:founden-bot/self-hosted-bug-report-widget
+```
+
+## 1. The button
+
+```js
+import { addBugReportButton } from "self-hosted-bug-report-widget";
+
+addBugReportButton({
+  endpoint: "/api/bug-report",
+  context: () => ({ version: APP_VERSION, user: currentUser?.id }), // optional
+});
+```
+
+The button floats in the corner. Give it a `target` (an element or a selector) to place it yourself, or call `openBugReport({ endpoint })` from a button or menu item of your own. In React:
+
+```jsx
+import { openBugReport } from "self-hosted-bug-report-widget";
+
+export const ReportButton = () => (
+  <button onClick={() => openBugReport({ endpoint: "/api/bug-report" })}>Report a problem</button>
+);
+```
+
+## 2. The server
+
+The handler is a plain `(Request) => Response` function.
+
+**Next.js** (`app/api/bug-report/route.js`), and the same in SvelteKit, Remix, Hono, Bun, Deno and Cloudflare Workers:
+
+```js
+import { createBugReportHandler, jira } from "self-hosted-bug-report-widget/server";
+
+export const POST = createBugReportHandler({
+  to: jira({
+    site: "acme", // acme.atlassian.net
+    email: process.env.JIRA_EMAIL,
+    apiToken: process.env.JIRA_API_TOKEN,
+    project: "WEB",
+  }),
+});
+```
+
+**Express**, or plain `node:http`. Mount it before any body parser:
+
+```js
+import { toNodeHandler } from "self-hosted-bug-report-widget/node";
+
+app.post("/api/bug-report", toNodeHandler(createBugReportHandler({ to: /* … */ })));
+```
+
+### Where reports go
+
+```js
+import { github, jira, linear, webhook } from "self-hosted-bug-report-widget/server";
+
+// Jira Cloud: an issue with the screenshot attached.
+jira({ site, email, apiToken, project: "WEB", issueType: "Bug", labels: ["from-users"], fields: { /* any other field */ } });
+
+// Linear: the screenshot goes into Linear's own private storage, then into the issue.
+linear({ apiKey, teamId, labelIds, projectId, stateId });
+
+// GitHub Issues: GitHub's API takes no picture for an issue, so the screenshot is committed to a repository of yours.
+// Name a private one in imageRepo when the issues are public.
+github({ repo: "acme/web", token, imageRepo: "acme/bug-pictures" });
+
+// Any address, as JSON with the screenshot in Base64: a Slack bot of yours, n8n, Zapier, a queue.
+webhook({ url, headers });
+
+// Your own: a name, and a send that throws when it fails.
+const mine = { name: "database", send: async (report) => ({ reference: await save(report) }) };
+```
+
+`to` takes one target or a list. A report counts as sent when at least one target took it, and `onError` hears of each that did not.
+
+## Try the whole thing on your machine
+
+```sh
+git clone https://github.com/founden-bot/self-hosted-bug-report-widget
+cd self-hosted-bug-report-widget
+npm install
+npm start
+```
+
+Open http://localhost:4173, press the button and send a report. It is saved in `./reports`. Copy `.env.example` to `.env`, fill in a tracker and run `node --env-file=.env examples/node-server.mjs` to have reports filed there too.
+
+## What is sent, and what is not
+
+- **Sent:** the message, the email address if one was given, the finished picture, the page's address without its query and fragment (those can hold tokens), its title, the time, the browser, its language, the window's size, and what your `context` adds. The dialog tells the user so. If you add personal data in `context`, say it there too, through `strings.alsoSent`.
+- **Never sent:** the picture as it was taken. Covers are painted into the finished PNG in the browser, so a covered card number is not in the file.
+- **Not collected:** console output, network requests, session video. Add recent errors yourself in `context` if you keep them.
+
+## Safe to put on a public page
+
+- Pages of other sites are refused, by the request's `Origin`. Name the ones you allow in `allowedOrigins`.
+- The picture's type is read from its bytes. Anything but PNG, JPEG or WebP is refused, and so is a report over `maxBytes` (12 MB).
+- What a stranger types goes into your tracker as a code block, so no @mention, link or picture in it comes alive.
+- The visitor gets the issue's key or number, never its address. `showReference: false` hides that as well.
+- **Add a rate limit.** `allow: async (request) => boolean` runs before the report is read: check your own limiter or session there.
+- It runs under a strict Content-Security-Policy (`script-src 'self'; style-src 'self'`, with `img-src blob:`), and adds nothing from another host.
+
+## Options
+
+| `addBugReportButton`, `openBugReport` | |
+| --- | --- |
+| `endpoint` | Your address that takes the report. |
+| `send` | A function that sends the report itself, in place of `endpoint`. |
+| `context` | Returns anything to add to the report. |
+| `email` | `false` leaves the email field out. It is never required. |
+| `wholeAddress` | `true` sends the page's address with its query and fragment. |
+| `request` | Extra `headers` (such as a CSRF token), `credentials` and a `signal`. |
+| `editor` | Options of the picture editor, such as `licenseKey`, `language`, `tools`. |
+| `strings` | Your own words for any label. The names are in [`widget.d.ts`](src/widget.d.ts). |
+| `target` | Where the button goes. Only for `addBugReportButton`. |
+
+| `createBugReportHandler` | |
+| --- | --- |
+| `to` | One target or a list. |
+| `allow` | Your check before a report is read. `false` answers 429. |
+| `allowedOrigins` | Other sites whose pages may send reports. |
+| `maxBytes`, `showReference` | The largest report, and whether the visitor sees the issue's key. |
+| `onReport`, `onError` | Hear of each report filed and each target that failed. |
+
+Colours: set `--bug-report-accent` and `--bug-report-on-accent` in your own CSS.
+
+## Browsers
+
+Chrome, Edge, Firefox and Safari. On a computer the button uses the browser's own screen capture, so canvases, frames and web fonts look as they do on the screen. Chrome and Edge offer the current tab. Firefox and Safari let the person choose a window or a screen, and the picture can be cropped in the editor. Phones have no such capture, so there it opens the photo picker.
+
+## How it compares
+
+| | This widget | Marker.io, Usersnap, BugHerd |
+| --- | --- | --- |
+| Screenshots are stored | in your tracker, through your server | on the vendor's servers |
+| Price | free, or $199 once to remove the editor's mark | a monthly or yearly plan |
+| Runs on your page | your own bundle | the vendor's script |
+| Console logs, session replay | you add them | included in some plans |
+| Dashboard, guest portal, pinned comments | no | yes |
+
+Take one of those if you need the last two rows. Take this one if you need the first three.
+
+### Other open-source widgets
+
+There are good ones, and most of them bring their own inbox and storage. From what each project's readme said on December 26, 2026:
+
+| | Licence | What you run | Sends reports to | Choose it for |
+| --- | --- | --- | --- | --- |
+| **This widget** | MIT | one route in your own app | Jira, Linear, GitHub Issues, any address | reports in the tracker you already use |
+| BugPin | AGPL-3.0 | its own server, in Docker | its dashboard, GitHub Issues | a dashboard and screen recordings |
+| SitePing | MIT | an endpoint and a database | its inbox, GitHub and GitLab issues | comments pinned to parts of the page |
+| Snapfeed | MIT | a route, or its Docker set | Slack, GitHub, Linear, Jira, webhook | feedback for coding agents |
+| Crikket | AGPL-3.0 | its own server and database | its own app | video reports |
+
+## How it is tested
+
+`npm test` checks the server against each vendor's published API description, with stand-ins for their servers. `npm run test:browser -- chromium` (or `firefox`, `webkit`) sends reports through the real dialog to the example server. The GitHub target has also run against GitHub itself: see [the issue it filed](../../issues/1). Jira and Linear have not been run against live accounts by us, so tell us if yours refuses something.
+
+## Licence and price
+
+The code here is [MIT](LICENSE). The picture editor it uses is [`snapapp-annotate`](https://www.npmjs.com/package/snapapp-annotate), which has [its own licence](https://github.com/founden-bot/snapapp-annotate/blob/main/LICENSE.md): free in any product, commercial ones included, with a small SnapApp mark in the editor's corner. The pictures themselves never carry a mark.
+
+A licence key removes it, paid once, with every later version included and 30 days to change your mind:
+
+- **$199** for one product
+- **$499** for all your products, client work included
+- **$1,490** for tools other developers build with
+
+[Buy a licence](https://snapapp.im/annotate/bug-report-widget?utm_source=github&utm_medium=readme&utm_campaign=bug-report-widget#license), then pass it on: `editor: { licenseKey: "…" }`.
+
+Made by [SnapApp](https://snapapp.im/?utm_source=github&utm_medium=readme&utm_campaign=bug-report-widget), the snipping tool for Mac.

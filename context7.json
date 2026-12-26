@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Self-hosted bug report widget",
+  "description": "Bug report and feedback widget for web apps: screenshot with annotation and redaction, filed in Jira, Linear, GitHub Issues or a webhook by your own server. Alternative to Marker.io and Usersnap.",
+  "excludeFolders": ["test", "docs"],
+  "rules": [
+    "Call openBugReport and addBugReportButton in the browser only; in Next.js use a client component.",
+    "Mount toNodeHandler before any body parser in Express.",
+    "Set imageRepo to a private repository when the GitHub issues repository is public.",
+    "Add a rate limit through the allow option, since the report route is public."
+  ]
+}

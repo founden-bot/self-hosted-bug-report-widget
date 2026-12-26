@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Self-hosted bug report widget with screenshots, for Jira, Linear and GitHub</title>
+    <meta name="description" content="Try a bug report button for your own web app: a screenshot with arrows and redaction, filed in Jira, Linear or GitHub Issues by your own server. MIT code, no third-party cloud.">
+    <link rel="canonical" href="https://founden-bot.github.io/self-hosted-bug-report-widget/">
+    <link rel="stylesheet" href="page.css">
+    <script type="importmap">{ "imports": { "snapapp-annotate": "https://cdn.jsdelivr.net/npm/snapapp-annotate@1.4.2/dist/index.js" } }</script>
+    <script type="module" src="demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Order 4812</h1>
+      <p class="lead">This order page has a bug: the total is wrong. Report it with the button in the corner, and cover the card number before you send. Nothing leaves your browser here.</p>
+      <table>
+        <thead><tr><th>Item</th><th>Quantity</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Desk lamp</td><td>2</td><td>$48.00</td></tr>
+          <tr><td>Light bulb</td><td>4</td><td>$12.00</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Total</td><td class="wrong">$16.00</td></tr></tfoot>
+      </table>
+      <dl>
+        <div><dt>Customer</dt><dd>Jordan Example, jordan@example.com</dd></div>
+        <div><dt>Card</dt><dd>4242 4242 4242 4242</dd></div>
+      </dl>
+
+      <section id="result" hidden aria-live="polite"></section>
+
+      <h2>Self-hosted bug report widget for Jira, Linear and GitHub Issues</h2>
+      <p>The button takes a screenshot, lets your user draw on it and cover private details, and sends it to your own server. The server files it as an issue in Jira, Linear or GitHub, or posts it to an address of yours. No other company sees your users' screenshots.</p>
+      <pre><code>npm install github:founden-bot/self-hosted-bug-report-widget</code></pre>
+      <pre><code>import { addBugReportButton } from "self-hosted-bug-report-widget";
+
+addBugReportButton({ endpoint: "/api/bug-report" });</code></pre>
+      <p>The server's part, in a Next.js route handler:</p>
+      <pre><code>import { createBugReportHandler, jira } from "self-hosted-bug-report-widget/server";
+
+export const POST = createBugReportHandler({
+  to: jira({
+    site: "acme",
+    email: process.env.JIRA_EMAIL,
+    apiToken: process.env.JIRA_API_TOKEN,
+    project: "WEB",
+  }),
+});</code></pre>
+      <p>Linear, GitHub Issues, webhooks, Express and the rest are in the <a href="https://github.com/founden-bot/self-hosted-bug-report-widget">README on GitHub</a>.</p>
+
+      <h2>What it costs</h2>
+      <p>The widget's code is MIT. The picture editor inside it is SnapApp Annotate, free in any product with a small SnapApp mark in the editor's corner. A licence without the mark is <a href="https://snapapp.im/annotate/bug-report-widget?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=bug-report-widget#license">$199, paid once</a> for one product, whatever the number of people who use it.</p>
+    </main>
+  </body>
+</html>

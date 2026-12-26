@@ -1,0 +1,28 @@
+{
+  "name": "self-hosted-bug-report-widget",
+  "version": "1.0.0",
+  "description": "Bug report button for your own web app: a screenshot with arrows and redaction, sent by your own server to Jira, Linear, GitHub Issues or a webhook. No third-party cloud.",
+  "keywords": ["bug report widget", "bug report", "feedback widget", "screenshot", "annotation", "redaction", "jira", "linear", "github issues", "marker.io alternative", "usersnap alternative", "self-hosted"],
+  "homepage": "https://snapapp.im/annotate/bug-report-widget",
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/self-hosted-bug-report-widget.git" },
+  "bugs": "https://github.com/founden-bot/self-hosted-bug-report-widget/issues",
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./src/widget.d.ts", "default": "./src/widget.js" },
+    "./server": { "types": "./src/server.d.ts", "default": "./src/server.js" },
+    "./node": { "types": "./src/node.d.ts", "default": "./src/node.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "README.md", "LICENSE", "AGENTS.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node examples/node-server.mjs",
+    "test": "node --test test/server.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "dependencies": { "snapapp-annotate": "^1.4.2" },
+  "devDependencies": { "esbuild": "^0.28.2", "playwright": "^1.66.1", "typescript": "^7.1.2" }
+}
