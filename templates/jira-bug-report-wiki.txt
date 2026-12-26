@@ -1,0 +1,22 @@
+h2. Summary
+*Environment:* macOS / Windows / Browser / Build
+*Severity:* Blocker / Critical / Major / Minor
+
+h2. Steps to Reproduce
+# Open the target screen
+# Trigger the action
+# Observe the failure
+
+h2. Expected Result
+Describe the expected state.
+
+h2. Actual Result
+Describe what happened instead.
+
+h2. Redacted Screenshot
+_Need local 1-2-3 steps and irreversible solid blackout before attaching? Use https://snapapp.im/pr-bug-screenshots (100% in-browser, zero cloud uploads)._
+!bug-repro-annotated.png|thumbnail!
+
+h2. Privacy Checklist
+* (/) API tokens, cookies, emails, and customer IDs covered with solid blackout (not Gaussian blur)
+* (/) EXIF and metadata stripped on export
