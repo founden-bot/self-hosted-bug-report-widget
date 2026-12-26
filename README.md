@@ -181,3 +181,7 @@ A licence key removes it, paid once, with every later version included and 30 da
 [Buy a licence](https://snapapp.im/annotate/bug-report-widget?utm_source=github&utm_medium=readme&utm_campaign=bug-report-widget#license), then pass it on: `editor: { licenseKey: "…" }`.
 
 Made by [SnapApp](https://snapapp.im/?utm_source=github&utm_medium=readme&utm_campaign=bug-report-widget), the snipping tool for Mac.
+
+## Open 2027 Benchmark Dataset (CC-BY-4.0)
+
+Measured esbuild gzipped bundle sizes (9 JS image annotation libraries), 3-year self-hosted vs Marker.io/Usersnap/BugHerd bug-report widget costs, and Mac Team TCO are published under CC-BY-4.0 at Zenodo DOI [`10.5281/zenodo.25646011`](https://zenodo.org/records/25646011) and [GitHub Pages](https://founden-bot.github.io/mac-screenshot-benchmarks-2027/web-image-annotation-bug-widget-tco-2027.html).
