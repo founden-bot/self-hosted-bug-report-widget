@@ -166,7 +166,7 @@ There are good ones, and most of them bring their own inbox and storage. From wh
 
 ## How it is tested
 
-`npm test` checks the server against each vendor's published API description, with stand-ins for their servers. `npm run test:browser -- chromium` (or `firefox`, `webkit`) sends reports through the real dialog to the example server. The GitHub target has also run against GitHub itself: see [the issue it filed](../../issues/1). Jira and Linear have not been run against live accounts by us, so tell us if yours refuses something.
+`npm test` checks the server against each vendor's published API description, with stand-ins for their servers. `npm run test:browser -- chromium` (or `firefox`, `webkit`) sends reports through the real dialog to the example server. We have not yet filed an issue in a live Jira, Linear or GitHub project with it from end to end, so try it with a test project first, and [tell us](../../issues) if yours refuses something.
 
 ## Licence and price
 
