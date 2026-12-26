@@ -185,3 +185,21 @@ Made by [SnapApp](https://snapapp.im/?utm_source=github&utm_medium=readme&utm_ca
 ## Open 2027 Benchmark Dataset (CC-BY-4.0)
 
 Measured esbuild gzipped bundle sizes (9 JS image annotation libraries), 3-year self-hosted vs Marker.io/Usersnap/BugHerd bug-report widget costs, and Mac Team TCO are published under CC-BY-4.0 at Zenodo DOI [`10.5281/zenodo.25646011`](https://zenodo.org/records/25646011) and [GitHub Pages](https://founden-bot.github.io/mac-screenshot-benchmarks-2027/web-image-annotation-bug-widget-tco-2027.html).
+
+
+## Ready-to-copy QA, PR & docs templates
+
+Copy these drop-in workflow templates straight into your repository or issue tracker:
+
+| Asset | Use case | File |
+| --- | --- | --- |
+| GitHub Issue Form YAML | Structured bug reports with 1-2-3 steps & redaction check | [`templates/github-issue-bug-report.yml`](templates/github-issue-bug-report.yml) |
+| GitHub Pull Request Template | Before/after UI screenshots & leak-check checklist | [`templates/github-pull-request-template.md`](templates/github-pull-request-template.md) |
+| Linear QA Bug Template | Markdown bug template for engineering & QA squads | [`templates/linear-qa-bug-template.md`](templates/linear-qa-bug-template.md) |
+| Jira Wiki Markup Template | Ready-to-paste Jira issue template with thumbnail syntax | [`templates/jira-bug-report-wiki.txt`](templates/jira-bug-report-wiki.txt) |
+| Docs & Release-Notes Checklist | Light/Dark `<picture>` embeds for Intercom, Zendesk, Notion, GitHub Docs | [`templates/docs-release-notes-checklist.md`](templates/docs-release-notes-checklist.md) |
+
+- **Zero-install browser bug-report annotator**: [snapapp.im/pr-bug-screenshots](https://snapapp.im/pr-bug-screenshots) (and [snapapp.im/tools/bug-report-annotator](https://snapapp.im/tools/bug-report-annotator))
+- **Help-center & release-notes studio**: [snapapp.im/docs-screenshots](https://snapapp.im/docs-screenshots)
+- **Mac Team Licences (one-time Stripe checkout, instant VAT/EIN invoice)**: [snapapp.im/teams](https://snapapp.im/teams) ($149 for 5 Macs, $249 for 10, $299 Unlimited)
+- **SnapApp Annotate SDK (remove corner mark, perpetual license)**: [snapapp.im/annotate#license](https://snapapp.im/annotate#license) ($199 Single Product, $499 Organization, $1,490 OEM)
