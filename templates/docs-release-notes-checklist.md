@@ -24,5 +24,5 @@ Keep product documentation and changelog screenshots uniform across every writer
 - **Browser Docs & Release-Notes Studio (Light + Dark export)**: https://snapapp.im/docs-screenshots
 - **Interactive Bug-Report & PR Annotator**: https://snapapp.im/pr-bug-screenshots
 - **Copy-Paste Template Gallery (Jira, Linear, Notion, GitHub)**: https://snapapp.im/templates
-- **Mac Team Licences (5 Macs $149 / 10 Macs $249 / Unlimited $299 once)**: https://snapapp.im/teams
+- **Mac Team Licences (5 Macs $79 / 10 Macs $139 / Unlimited $299 once)**: https://snapapp.im/teams
 - **Embeddable Web Annotator SDK (24 KB gzipped, $199 once)**: https://snapapp.im/annotate

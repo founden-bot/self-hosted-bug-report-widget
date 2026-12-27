@@ -35,6 +35,28 @@ export const ReportButton = () => (
 );
 ```
 
+### In your own ticket or support form
+
+Building a help desk, or already have a "Contact support" form? Leave the server part out and take the report yourself:
+
+```js
+import { openBugReport } from "self-hosted-bug-report-widget";
+
+const send = async ({ message, screenshot, context }) => {
+  const form = new FormData();
+  form.append("message", message);
+  form.append("page", context.page);
+  if (screenshot) form.append("file", screenshot, "screenshot.png");
+  const answer = await fetch("/tickets", { method: "POST", body: form });
+  if (!answer.ok) throw new Error("not saved"); // the dialog stays open with everything in it
+  return { reference: (await answer.json()).number }; // shown to the user
+};
+
+button.addEventListener("click", () => openBugReport({ send }));
+```
+
+For the picture alone, in a form of your own, use the editor by itself: `const picture = await annotateScreen()` from [`snapapp-annotate`](https://www.npmjs.com/package/snapapp-annotate).
+
 ## 2. The server
 
 The handler is a plain `(Request) => Response` function.
@@ -201,12 +223,5 @@ Copy these drop-in workflow templates straight into your repository or issue tra
 
 - **Zero-install browser bug-report annotator**: [snapapp.im/pr-bug-screenshots](https://snapapp.im/pr-bug-screenshots) (and [snapapp.im/tools/bug-report-annotator](https://snapapp.im/tools/bug-report-annotator))
 - **Help-center & release-notes studio**: [snapapp.im/docs-screenshots](https://snapapp.im/docs-screenshots)
-- **Mac Team Licences (one-time Stripe checkout, instant VAT/EIN invoice)**: [snapapp.im/teams](https://snapapp.im/teams) ($149 for 5 Macs, $249 for 10, $299 Unlimited)
+- **Mac Team Licences (one-time Stripe checkout, instant VAT/EIN invoice)**: [snapapp.im/teams](https://snapapp.im/teams) ($79 for 5 Macs, $139 for 10, $299 Unlimited)
 - **SnapApp Annotate SDK (remove corner mark, perpetual license)**: [snapapp.im/annotate#license](https://snapapp.im/annotate#license) ($199 Single Product, $499 Organization, $1,490 OEM)
-
-## Try the Live Zero-Install Bug-Report Demo, Tiptap Editor & Mac Team App
-
-- **Live Zero-Install Bug-Report Demo (try in browser right now):** [https://snapapp.im/s/demo-bug-report](https://snapapp.im/s/demo-bug-report) (includes 20% off Mac Team Packs with `TEAMSHARE20`, bringing 5 Macs from $149 to $119.20 once).
-- **Rich-Text Image Annotation in Tiptap 2 & 3 (`tiptap-image-editor@1.0.0`, MIT on npm):** `npm install tiptap-image-editor` | [npm package](https://www.npmjs.com/package/tiptap-image-editor) | [live demo](https://snapapp.im/annotate/tiptap) | [StackBlitz React + Tiptap 3 sandbox](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react).
-- **Mac Engineering, QA & Docs Team Desktop App (v0.3.46, 100% local):** `brew tap founden-bot/tap && brew install --cask snapapp` | [Team Lifetime Packs ($149 / $249 / $299 once)](https://snapapp.im/teams).
-- **Create a Free SnapApp Workspace Account (no email wait):** [https://snapapp.im/login?mode=signup&next=/app](https://snapapp.im/login?mode=signup&next=/app).

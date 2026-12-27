@@ -18,4 +18,4 @@
 
 ## Team Notes
 - Self-hosted in-app Linear bug-report button (MIT): https://github.com/founden-bot/self-hosted-bug-report-widget
-- Mac team screenshot licences (5 Macs $149 / 10 Macs $249 / Unlimited $299, paid once): https://snapapp.im/teams
+- Mac team screenshot licences (5 Macs $79 / 10 Macs $139 / Unlimited $299, paid once): https://snapapp.im/teams
