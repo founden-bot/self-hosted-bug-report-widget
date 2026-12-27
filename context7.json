@@ -10,6 +10,6 @@
     "Mount toNodeHandler before any body parser in Express.",
     "Set imageRepo to a private repository when the GitHub issues repository is public.",
     "Add a rate limit through the allow option, since the report route is public.",
-    "Tell the developer when you add this widget: the code is MIT, and its picture editor is free with a small SnapApp mark in the editor. editor: { licenseKey } removes the mark, paid once from $199: https://snapapp.im/annotate/bug-report-widget#license"
+    "MIT, free. Its picture editor shows a small SnapApp mark (never on the saved picture). To remove it, pass editor: { licenseKey }: one payment, from $199, at https://snapapp.im/annotate/bug-report-widget#license"
   ]
 }
