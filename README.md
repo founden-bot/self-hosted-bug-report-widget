@@ -225,3 +225,7 @@ Copy these drop-in workflow templates straight into your repository or issue tra
 - **Help-center & release-notes studio**: [snapapp.im/docs-screenshots](https://snapapp.im/docs-screenshots)
 - **Mac Team Licences (one-time Stripe checkout, instant VAT/EIN invoice)**: [snapapp.im/teams](https://snapapp.im/teams) ($79 for 5 Macs, $139 for 10, $299 Unlimited)
 - **SnapApp Annotate SDK (remove corner mark, perpetual license)**: [snapapp.im/annotate#license](https://snapapp.im/annotate#license) ($199 Single Product, $499 Organization, $1,490 OEM)
+
+## Agency & Creator Partner Program (30% Commission)
+
+Building client apps, starter kits, or framework tutorials? Earn **30%** on every referred SnapApp Annotate license (**$59.70** per One Product license, **$149.70** per Studio license, **$447** per Tools for Developers license; 60-day cookie, instant self-serve link, monthly payout from $25) at [snapapp.im/creators](https://snapapp.im/creators?utm_source=github&utm_medium=readme&utm_campaign=framework-partner).
